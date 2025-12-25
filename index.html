@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>For Riya 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg,#ff6fa5,#ff9ac8);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* SNOW */
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* FIREWORKS */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 1.5s infinite;
+}
+@keyframes explode {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(15); opacity: 0; }
+}
+
+/* MAIN BOX */
+.box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(0.95);
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+  padding: 28px;
+  width: 92%;
+  max-width: 420px;
+  border-radius: 26px;
+  box-shadow: 0 0 30px rgba(255,105,180,0.9);
+  text-align: center;
+  animation: pop 0.6s forwards;
+}
+
+@keyframes pop {
+  to { transform: translate(-50%,-50%) scale(1); }
+}
+
+.hidden { display: none; }
+
+h1 {
+  font-size: 26px;
+  text-shadow: 0 0 10px white;
+}
+
+.name {
+  font-size: 30px;
+  color: #fff;
+  text-shadow: 0 0 15px #fff;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+.btn {
+  margin: 14px 6px 0;
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  background: white;
+  color: #ff3f7f;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255,255,255,0.9);
+}
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* EMOJIS */
+.big {
+  font-size: 75px;
+  animation: float 2s infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 0 25px white;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SNOW -->
+<script>
+for(let i=0;i<35;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(6+Math.random()*6)+"s";
+  s.style.fontSize=(10+Math.random()*14)+"px";
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- Q1 -->
+<div id="q1" class="box">
+  <div class="big">🎄</div>
+  <h1>Hey Riya ✨</h1>
+  <p>Before we go ahead…<br>are you feeling excited right now? 😊</p>
+  <button class="btn" onclick="next('q1','q2')">Yes 😄</button>
+  <button class="btn" onclick="next('q1','q2')">A little 😌</button>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="box hidden">
+  <div class="big">🎅</div>
+  <h1>Ho Ho Ho 🎅</h1>
+  <p>Do you like small surprises? 🎁✨</p>
+  <button class="btn" onclick="next('q2','q3')">Yes 🎁</button>
+  <button class="btn" onclick="next('q2','q3')">Of course 💖</button>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="box hidden">
+  <div class="big">🎁</div>
+  <h1>Almost there ❤️</h1>
+  <p>Ready to open a tiny Christmas gift made just for you? 🎄❤️</p>
+  <button class="btn" onclick="next('q3','gift')">Open 🎄</button>
+</div>
+
+<!-- GIFT -->
+<div id="gift" class="box hidden">
+  <div class="big">🎁</div>
+  <h1>Your Gift ✨</h1>
+  <p>Tap below to reveal 🎁</p>
+  <button class="btn" onclick="openGift()">Open 🎁</button>
+</div>
+
+<!-- SURPRISE -->
+<div id="surprise" class="box hidden">
+  <h1>🎄 Merry Christmas 🎄</h1>
+  <div class="name">Riya 💖</div>
+  <img src="PHOTO_URL_HERE">
+  <p>
+    Wishing you a Christmas filled with happiness,
+    warmth and magical moments ✨🎆
+  </p>
+</div>
+
+<!-- FIREWORKS SCRIPT -->
+<script>
+function fireworks(){
+  for(let i=0;i<12;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*50+"vh";
+    f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1500);
+  }
+}
+</script>
+
+<script>
+function next(a,b){
+  document.getElementById(a).style.display="none";
+  document.getElementById(b).style.display="block";
+}
+function openGift(){
+  document.getElementById("gift").style.display="none";
+  document.getElementById("surprise").style.display="block";
+  fireworks();
+  setInterval(fireworks,2000);
+}
+</script>
+
+</body>
+</html>
+
